@@ -297,4 +297,48 @@ describe('Opplyn MERN API Integration Tests', () => {
       .set('Authorization', `Bearer ${token}`)
       .expect(200);
   });
+
+  it('returns 401 when no JWT token is provided', async () => {
+    await request(app).get('/api/applications').expect(401);
+  });
+
+  it('deleting an application removes its linked follow-ups', async () => {
+    const createRes = await request(app)
+      .post('/api/applications')
+      .set('Authorization', `Bearer ${token}`)
+      .send({
+        companyName: 'Cascade Corp',
+        jobRole: 'QA Engineer',
+        appliedDate: '2026-12-05',
+        status: 'Application Submitted',
+      })
+      .expect(201);
+
+    const appId = createRes.body.application._id;
+
+    await request(app)
+      .post('/api/followups')
+      .set('Authorization', `Bearer ${token}`)
+      .send({
+        applicationId: appId,
+        dueDate: '2026-12-10',
+        recruiterNote: 'Will be deleted with the application',
+      })
+      .expect(201);
+
+    await request(app)
+      .delete(`/api/applications/${appId}`)
+      .set('Authorization', `Bearer ${token}`)
+      .expect(200);
+
+    const fuListRes = await request(app)
+      .get('/api/followups')
+      .set('Authorization', `Bearer ${token}`)
+      .expect(200);
+
+    const remaining = fuListRes.body.followUps.filter(
+      (f) => String(f.applicationId) === String(appId),
+    );
+    assert.equal(remaining.length, 0);
+  });
 });
