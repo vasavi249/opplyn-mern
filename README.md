@@ -156,3 +156,37 @@ npm test
 - **Email / Push Notifications:** Follow-up reminders are displayed in-app only; no automated emails or external push notifications are sent unless integrated later.
 - **Database Required for Runtime:** Running the live Express server requires a reachable MongoDB instance (`MONGODB_URI`). Automated backend tests use `mongodb-memory-server` so they can run independently of a local `mongod` service.
 - **Single-User Workspace Scope:** Authentication uses JWT per user; collaborative team sharing of applications is not part of the current scope.
+
+---
+
+## Screenshots
+
+### My Applications
+![My Applications](docs/screenshots/Screenshot%202026-12-20%20103023.png)
+
+### Career Insights
+![Career Insights](docs/screenshots/Screenshot%202026-12-20%20103052.png)
+
+### Smart Follow-up Assistant
+![Smart Follow-up Assistant](docs/screenshots/Screenshot%202026-12-20%20103115.png)
+
+---
+
+## AI Development Experience (Code0)
+
+During development, I used the **Code0 VS Code Extension** to assist with planning, implementation, debugging, and testing:
+
+1. **Integration Tests for Auth Enforcement & Cascade Deletion**
+   - **How Code0 Helped:** Generated a structured plan and added two integration tests in `server/tests/opplyn.test.js` verifying `401` responses for unauthenticated `/api/applications` requests and follow-up cleanup when deleting an application.
+   - **Independent Verification:** Reviewed the test assertions in `server/tests/opplyn.test.js` and ran `npm test` in `server/`, confirming all 7/7 tests passed.
+   - **Final Outcome:** Automated regression coverage for JWT auth protection and delete-cascade behavior.
+
+2. **[Fill in 2nd Code0 Task]**
+   - **How Code0 Helped:** [Describe how Code0 assisted with this task.]
+   - **Independent Verification:** [Describe how you tested or verified the result yourself.]
+   - **Final Outcome:** [Describe the final working outcome.]
+
+3. **[Fill in 3rd Code0 Task]**
+   - **How Code0 Helped:** [Describe how Code0 assisted with this task.]
+   - **Independent Verification:** [Describe how you tested or verified the result yourself.]
+   - **Final Outcome:** [Describe the final working outcome.]
